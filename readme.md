@@ -8,7 +8,7 @@
 
 ```bash
 mkdir -p src/vendor
-curl -sL https://github.com/<あなたのID>/http-requestor/releases/latest/download/http-requestor.tar.gz | tar -xz -C src/vendor/
+curl -sL https://github.com/miruton2000/http-requestor/releases/latest/download/http-requestor.tar.gz | tar -xz -C src/vendor/
 ```
 
 ## 使い方
