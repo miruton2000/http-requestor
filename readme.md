@@ -2,35 +2,7 @@
 
 `fetch` ベースの HTTP リクエスト関数を段階的に部分適用して組み立てる TypeScript ユーティリティ。
 
-## シグネチャ
-
-```ts
-type HttpQueryParamValue = string | number | boolean | null | undefined;
-
-type HttpMethod =
-  | 'GET'
-  | 'HEAD'
-  | 'POST'
-  | 'PUT'
-  | 'DELETE'
-  | 'CONNECT'
-  | 'OPTIONS'
-  | 'TRACE'
-  | 'PATCH';
-
-type HttpQueryParams = Record<string, HttpQueryParamValue>;
-
-type Fetcher = typeof fetch;
-
-export const httpRequestor =
-  (fetcher: Fetcher) =>
-  (baseUrl: string) =>
-  (path: string) =>
-  (method: HttpMethod) =>
-  (params?: HttpQueryParams) =>
-  (init?: Omit<RequestInit, 'method'>) =>
-    Promise<Response>;
-```
+- [source](src/http.requestor.ts)
 
 ## 使い方
 
@@ -63,20 +35,10 @@ const page1 = await getItems({ limit: 20 })();
 const page2 = await getItems({ limit: 20, cursor: 'abc' })();
 ```
 
-## 引数仕様
-
-| 引数 | 型 | 説明 |
-| :--- | :--- | :--- |
-| `fetcher` | `typeof fetch` | `fetch` 互換関数 |
-| `baseUrl` | `string` | ベース URL。末尾スラッシュの有無は自動正規化される |
-| `path` | `string` | パス。先頭スラッシュは除去され `baseUrl` に結合される |
-| `method` | `HttpMethod` | HTTP メソッド |
-| `params` | `HttpQueryParams \| undefined` | クエリパラメータ。`null` / `undefined` のキーは除外され、その他は `String(value)` で設定される |
-| `init` | `Omit<RequestInit, 'method'> \| undefined` | `method` を除く `RequestInit` オプション |
+- [example](src/example.ts)
 
 ## 挙動・注意点
 
 - URL 構築は `new URL(path.replace(/^\/+/, ''), baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`)` で行われる。`path` が `http://...` のような絶対 URL の場合、`new URL` の仕様上 `baseUrl` が上書きされる。
-- 同一キーで複数値を渡す配列クエリ（`?tag=a&tag=b`）には未対応（`URLSearchParams.set` で上書きされる）。
 - `method` は第 4 引数で固定されるため、`init` 側には渡せない。
 - ステータスコードによる例外化は行わず、`fetcher` の戻り値（`Promise<Response>`）をそのまま返す。
