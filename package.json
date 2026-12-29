@@ -6,7 +6,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --test src/http.requestor.test.ts",
-    "pack:release": "rm -rf dist && mkdir -p dist/requestor && cp src/http.requestor.ts README.md dist/requestor/"
+    "pack:release": "rm -rf dist && mkdir -p dist/requestor && cp src/http.requestor.ts readme.md dist/requestor/"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
