@@ -29,10 +29,10 @@ jobs:
         run: |
           npm run pack:release
           echo "${GITHUB_REF_NAME}" > dist/requestor/VERSION
-          tar -czf fetch-requestor.tar.gz -C dist requestor
+          tar -czf http-requestor.tar.gz -C dist requestor
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          files: fetch-requestor.tar.gz
+          files: http-requestor.tar.gz
           generate_release_notes: true
