@@ -1,4 +1,5 @@
-type HttpQueryParamValue = string | number | boolean | null | undefined;
+type Primitive = string | number | boolean;
+type HttpSearchParamValue = Primitive | Array<Primitive> | null | undefined;
 type HttpMethod = (
   'GET'     |
   'HEAD'    |
@@ -10,15 +11,21 @@ type HttpMethod = (
   'TRACE'   |
   'PATCH'
 );
-type HttpQueryParams = Record<string, HttpQueryParamValue>;
+type HttpSearchParams = Record<string, HttpSearchParamValue>;
 
-const buildUrl = (baseUrl: string, path: string, params?: HttpQueryParams) => {
+const buildUrl = (baseUrl: string, path: string, params?: HttpSearchParams) => {
   const url = new URL(path.replace(/^\/+/, ''), baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
 
   if (params) {
+    const sp = url.searchParams;
+    
     for (const [key, value] of Object.entries(params)) {
-      if (value !== undefined && value !== null) {
-        url.searchParams.set(key, String(value));
+      if (value == null) continue;
+      
+      if (Array.isArray(value)) {
+        for (const v of value) sp.append(key, String(v));
+      } else {
+        sp.set(key, String(value));
       }
     }
   }
@@ -33,6 +40,6 @@ export const httpRequestor =
   (baseUrl: string) =>
   (path: string) =>
   (method: HttpMethod) =>
-  (params?: HttpQueryParams) =>
+  (params?: HttpSearchParams) =>
   (init?: Omit<RequestInit, 'method'>) =>
     fetcher(buildUrl(baseUrl, path, params), { method, ...init });
